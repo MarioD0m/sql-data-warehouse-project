@@ -154,7 +154,7 @@ ORDER BY sls_sales, sls_quantity, sls_price;
 -- Checking for null or duplicate primery keys
 -- Expectation: no results
 SELECT * FROM silver.data_clean_stand(
-    'cid', 
+    'dups', 
     'silver', 
     'erp_cust_az12', 
     ARRAY['cid']); 
