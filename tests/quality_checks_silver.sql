@@ -14,6 +14,10 @@ Warnings:
   Use this checks after loading the data into the silver layer.
   Investigate and resolve any discrepancies found during the checks,
   as new inconsistencies could arise from new data.
+Requirements:
+  This script used a store function called data_clean_stand.sql, which is
+  inside the script func_quality_checks.sql in the tests folder. 
+  First query the mentioned script, and then run this script.
 ========================================================================
 */
 
