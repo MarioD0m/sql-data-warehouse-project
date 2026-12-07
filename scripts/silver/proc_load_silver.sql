@@ -138,9 +138,8 @@ BEGIN
         END AS prd_line,
         prd_start_dt,
         -- Correcting the end dates using the start date of the next registry of the same
-        -- product as the end date, and the NULL values of end date setting them as NOW()
-        -- with date format
-        COALESCE((LEAD(prd_start_dt) OVER (PARTITION BY prd_key ORDER BY prd_start_dt) -1),NOW()::date) 
+        -- product as the end date
+        LEAD(prd_start_dt) OVER (PARTITION BY prd_key ORDER BY prd_start_dt)
         AS prd_end_dt
     FROM bronze.crm_prd_info
     ORDER BY prd_id;
